@@ -1,6 +1,6 @@
 {
   "name": "codex-monitor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Replay and follow terminal commands recorded by local Codex tasks.",
   "type": "module",
   "bin": {

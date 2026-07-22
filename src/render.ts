@@ -2,6 +2,8 @@ import pc from "picocolors";
 import type { CommandRun, RunUpdate, TaskInfo } from "./types.js";
 import { elapsedLabel, redactSecrets, shortPath } from "./utils.js";
 
+const ANSI_ESCAPE = /\u001b\[[0-?]*[ -/]*[@-~]/;
+
 interface RendererOptions {
   json: boolean;
   redact: boolean;
@@ -68,14 +70,15 @@ export class Renderer {
     const label = run.kind === "stdin" ? ">" : run.kind === "background" ? "·" : "$";
     const command = this.transform(run.command).replaceAll("\n", "\n  ");
     process.stdout.write(
-      `\n${pc.dim(`[${timestamp}]`)} ${pc.cyan(label)} ${pc.bold(command)}\n${pc.dim(`  cwd ${shortPath(run.cwd)} · ${run.sourceTool}${live ? " · running" : ""}`)}\n`,
+      `\n${pc.dim(`[${timestamp}]`)} ${pc.cyan(label)} ${pc.bold(pc.cyan(command))}\n${pc.dim(`  cwd ${shortPath(run.cwd)} · ${run.sourceTool}${live ? " · running" : ""}`)}\n`,
     );
   }
 
   private output(value: string): void {
     if (!value) return;
     const output = this.transform(value);
-    process.stdout.write(output);
+    process.stdout.write(`${pc.green("response")}\n`);
+    process.stdout.write(ANSI_ESCAPE.test(output) ? output : pc.green(output));
     if (!output.endsWith("\n")) process.stdout.write("\n");
   }
 

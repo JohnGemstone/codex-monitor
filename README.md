@@ -35,6 +35,8 @@ codex-monitor doctor
 
 The default view replays the last 20 recorded command runs and then follows the selected task. Raw commands and output are shown by default because this is an audit tool; use `--redact` to mask common token and secret patterns.
 
+Interactive output uses bright cyan for commands and green for terminal responses. If a command emits its own ANSI colours, those original colours are preserved.
+
 Run `codex-monitor --help` for every option.
 
 ## Optional lifecycle hook
